@@ -64,13 +64,72 @@
     .stat-item span { font-size: 11px; color: #a8a29e; }
 
     /* Containers & Cards */
-    .container { max-width: 960px; margin: 18px auto; padding: 0 14px 80px; }
+    .container { max-width: 980px; margin: 18px auto; padding: 0 14px 40px; }
     .card {
       background: var(--white); border-radius: 16px; padding: 18px;
       box-shadow: 0 4px 18px rgba(0,0,0,0.06); border: 1px solid var(--border);
       margin-bottom: 16px;
     }
-    .card h3 { margin: 0 0 14px; font-size: 17px; color: var(--text-dark); display: flex; align-items: center; justify-content: space-between; }
+    .card h3 { margin: 0 0 14px; font-size: 17px; color: var(--text-dark); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    /* Main Department Cards (Color-Coded) */
+    .dept-hub-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .dept-card {
+      border-radius: 14px; padding: 14px; cursor: pointer; transition: 0.2s;
+      position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .dept-card:active { transform: scale(0.98); }
+    .dept-card h4 { margin: 0 0 4px; font-size: 16px; font-weight: 900; }
+    .dept-card small { font-size: 11px; font-weight: 700; opacity: 0.9; }
+    .dept-card .count-pill {
+      margin-top: 10px; align-self: flex-start; padding: 2px 10px;
+      border-radius: 99px; font-size: 11px; font-weight: 800;
+    }
+
+    /* 1. الإنتاج: فحمي */
+    .dept-prod { background: #262626; color: #ffffff; border: 2px solid #404040; }
+    .dept-prod .count-pill { background: rgba(255,255,255,0.16); color: #f3c669; }
+    /* 2. المبيعات: أحمر */
+    .dept-sales { background: #b91c1c; color: #ffffff; border: 2px solid #991b1b; }
+    .dept-sales .count-pill { background: rgba(255,255,255,0.2); color: #fff; }
+    /* 3. النظافة: أصفر */
+    .dept-clean { background: #facc15; color: #1c1917; border: 2px solid #eab308; }
+    .dept-clean .count-pill { background: rgba(0,0,0,0.12); color: #1c1917; }
+    /* 4. الكواشير: أبيض */
+    .dept-cashier { background: #ffffff; color: #1f1c18; border: 2px solid #cbd5e1; }
+    .dept-cashier .count-pill { background: #f1f5f9; color: #334155; }
+    /* 5. المعمل: مستقل */
+    .dept-lab { background: #1e293b; color: #f8fafc; border: 2px solid #475569; }
+    .dept-lab .count-pill { background: rgba(255,255,255,0.15); color: #38bdf8; }
+
+    /* Sub-departments Drawer */
+    .sub-dept-panel {
+      border-radius: 14px; padding: 14px; margin-bottom: 14px;
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    .sub-dept-panel.prod-theme { background: #262626; color: #fff; border: 1px solid #404040; }
+    .sub-dept-panel.sales-theme { background: #991b1b; color: #fff; border: 1px solid #7f1d1d; }
+    .sub-dept-panel.clean-theme { background: #fef08a; color: #1c1917; border: 1px solid #eab308; }
+    .sub-dept-panel.cashier-theme { background: #ffffff; color: #1f1c18; border: 1px solid #cbd5e1; }
+    .sub-dept-panel.lab-theme { background: #1e293b; color: #fff; border: 1px solid #334155; }
+
+    .sub-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .sub-chip {
+      padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 800;
+      cursor: pointer; border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12); color: inherit; transition: 0.15s;
+    }
+    .clean-theme .sub-chip, .cashier-theme .sub-chip {
+      border-color: rgba(0,0,0,0.2); background: rgba(0,0,0,0.06);
+    }
+    .sub-chip.active {
+      background: var(--gold); color: #12100e; border-color: var(--gold);
+    }
 
     /* Forms */
     .form-group { margin-bottom: 12px; }
@@ -108,7 +167,7 @@
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px 8px; text-align: right; border-bottom: 1px solid #eee; }
     th { background: #f8f6f0; font-weight: 800; color: #57534e; }
-    .tag { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .tag { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; display: inline-block; }
     .tag-pending { background: #fef3c7; color: #b45309; }
     .tag-approved { background: #dcfce7; color: #15803d; }
     .tag-rejected { background: #fee2e2; color: #b91c1c; }
@@ -128,7 +187,7 @@
     }
     .modal.open { display: flex; }
     .modal-box {
-      background: #fff; width: 100%; max-width: 480px; border-radius: 16px;
+      background: #fff; width: 100%; max-width: 500px; border-radius: 16px;
       padding: 20px; max-height: 88vh; overflow-y: auto;
     }
 
@@ -142,6 +201,17 @@
     }
     .ai-fab.listening { animation: pulse 1.2s infinite; background: #16a34a; }
     @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.07); } 100% { transform: scale(1); } }
+
+    /* Footer Signature */
+    .app-footer {
+      text-align: center; padding: 22px 14px 70px; margin-top: 20px;
+      border-top: 1px solid var(--border); color: #57534e;
+    }
+    .app-footer .sig-box {
+      display: inline-block; background: #1c1915; color: var(--gold-light);
+      padding: 8px 22px; border-radius: 99px; font-size: 13px; font-weight: 800;
+      border: 1px solid var(--gold); box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
 
     .hidden { display: none !important; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -157,7 +227,7 @@
       <span id="cloudStatusText">جاري الاتصال بالسحابة الحية...</span>
     </div>
     <div style="display:flex; gap:6px;">
-      <button class="btn-mini gold" onclick="openModal('firebaseModal')">☁️ حالة الربط (qwer-39c74)</button>
+      <button class="btn-mini gold" onclick="openModal('firebaseModal')">☁️ السحابة</button>
       <button class="btn-mini hidden" id="logoutBtn" onclick="logout()">خروج</button>
     </div>
   </div>
@@ -171,11 +241,11 @@
     <div class="hero-sub">شركة مطاعم المذاق اليمني المحدودة</div>
     <div class="hero-title">نظام إدارة الموارد البشرية السحابي</div>
     <p class="hero-desc">
-      بوابة الإدارة السحابية المرتبطة بـ Firebase: يسجل مسؤول القسم حسابه بالبريد الإلكتروني ويرتفع الطلب لحظياً عبر الإنترنت إلى إدارة الموارد البشرية للاعتماد وتحديد الصلاحيات.
+      بوابة الإدارة السحابية: توزيع تلقائي للموظفين حسب المسمى الوظيفي، هيكلة شجرية للأقسام، ومزامنة لحظية للمخالفات والتقييمات بالوقت والتاريخ.
     </p>
     <div class="stats-grid">
       <div class="stat-item"><b id="statBranches">4 فروع</b><span>الفروع المرتبطة</span></div>
-      <div class="stat-item"><b id="statDepts">8 أقسام</b><span>الأقسام والإدارات</span></div>
+      <div class="stat-item"><b id="statDepts">5 إدارات</b><span>الأقسام الرئيسية</span></div>
       <div class="stat-item"><b id="statEmps">0 موظف</b><span>الكادر المسجل</span></div>
     </div>
   </div>
@@ -192,18 +262,13 @@
       <div id="loginForm">
         <div class="form-group">
           <label>البريد الإلكتروني</label>
-          <input type="text" id="loginEmail" inputmode="email" placeholder="example@gmail.com" oninput="this.value=this.value.trim()">
+          <input type="text" id="loginEmail" inputmode="email" placeholder="example@almathaq.com" oninput="this.value=this.value.trim()">
         </div>
         <div class="form-group">
           <label>كلمة المرور</label>
           <input type="password" id="loginPass" placeholder="••••••••">
         </div>
         <button class="btn btn-primary" onclick="handleLogin()">دخول إلى النظام ←</button>
-
-        <hr style="margin:18px 0; border:none; border-top:1px dashed #d6d3d1;">
-        <div style="font-size:12px; color:var(--text-muted); text-align:center; margin-bottom:6px;">الدخول المباشر للإدارة العليا:</div>
-        <button class="btn btn-dark" onclick="quickDemoLogin('hr')">👑 المتحكم الأعلى (إدارة الموارد البشرية)</button>
-        <button class="btn btn-outline" onclick="quickDemoLogin('manager')">👤 معاينة نسخة مدير قسم الإنتاج</button>
       </div>
 
       <!-- نموذج تسجيل مسؤول جديد -->
@@ -231,13 +296,13 @@
             </select>
           </div>
           <div class="form-group">
-            <label>القسم المسؤول عنه</label>
+            <label>القسم الرئيسي المسؤول عنه</label>
             <select id="regDept">
-              <option value="قسم الإنتاج">قسم الإنتاج</option>
-              <option value="قسم الشاي والمشروبات">قسم الشاي والمشروبات</option>
-              <option value="قسم المطبخ الشرقي">قسم المطبخ الشرقي</option>
-              <option value="قسم الصالة والضيافة">قسم الصالة والضيافة</option>
-              <option value="قسم المحاسبة والمخازن">قسم المحاسبة والمخازن</option>
+              <option value="الإنتاج">قسم الإنتاج</option>
+              <option value="المبيعات">قسم المبيعات</option>
+              <option value="النظافة">قسم النظافة</option>
+              <option value="الكواشير">قسم الكواشير</option>
+              <option value="المعمل">قسم المعمل</option>
             </select>
           </div>
         </div>
@@ -249,39 +314,43 @@
   <!-- لوحة تحكم الموارد البشرية (المتحكم الأعلى) -->
   <div class="container hidden" id="hrDashboard">
     <div class="tabs">
-      <button class="tab-btn active" onclick="showHrTab('empsTab', this)">👥 الموظفون والبحث</button>
+      <button class="tab-btn active" onclick="showHrTab('empsTab', this)">🏢 الأقسام والموظفون</button>
       <button class="tab-btn" onclick="showHrTab('managersTab', this)">🔐 اعتماد المسؤولين <span class="badge" id="pendingMgrBadge">0</span></button>
       <button class="tab-btn" onclick="showHrTab('recordsTab', this)">📋 المخالفات والغياب والتقييم <span class="badge" id="pendingRecBadge">0</span></button>
-      <button class="tab-btn" onclick="showHrTab('cloneTab', this)">🔗 استنساخ نسخة لقسم</button>
+      <button class="tab-btn" onclick="showHrTab('cloneTab', this)">🔗 استنساخ رابط لقسم</button>
     </div>
 
-    <!-- تبويب الموظفين -->
+    <!-- تبويب الأقسام والموظفين -->
     <div id="empsTab" class="card">
       <h3>
-        <span>سجل الموظفين والبحث الذكي</span>
-        <div style="display:flex; gap:6px;">
-          <button class="btn btn-sm btn-outline" style="margin:0;" onclick="openModal('bulkImportModal')">📥 استيراد جماعي</button>
+        <span>الهيكلة التنظيمية للأقسام وسجل الموظفين</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm btn-outline" style="margin:0;" onclick="openModal('bulkImportModal')">📥 استيراد Excel (توزيع تلقائي)</button>
           <button class="btn btn-sm btn-primary" onclick="openModal('addEmpModal')">+ إضافة موظف</button>
         </div>
       </h3>
+
+      <!-- مربعات الأقسام الرئيسية الملونة -->
+      <div class="dept-hub-grid" id="mainDeptsGrid"></div>
+
+      <!-- لوحة عرض الأقسام الفرعية داخل القوس عند الضغط -->
+      <div id="subDeptDrawer" class="hidden"></div>
+
       <div class="grid-2" style="margin-bottom:12px;">
-        <input type="text" id="empSearchInput" placeholder="🔍 ابحث باسم الموظف أو الرقم الوظيفي..." oninput="renderEmployees()">
-        <select id="empDeptFilter" onchange="renderEmployees()">
-          <option value="">جميع الأقسام والفروع</option>
-          <option value="قسم الإنتاج">قسم الإنتاج</option>
-          <option value="قسم الشاي والمشروبات">قسم الشاي والمشروبات</option>
-          <option value="قسم المطبخ الشرقي">قسم المطبخ الشرقي</option>
-          <option value="قسم الصالة والضيافة">قسم الصالة والضيافة</option>
-        </select>
+        <input type="text" id="empSearchInput" placeholder="🔍 ابحث بالاسم أو الرقم الوظيفي أو المسمى الوظيفي..." oninput="renderEmployees()">
+        <button class="btn btn-sm btn-outline" style="margin:0;" onclick="resetDeptFilter()">عرض جميع الموظفين في كافة الأقسام</button>
       </div>
+
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>الرقم الوظيفي</th>
               <th>اسم الموظف</th>
-              <th>القسم</th>
-              <th>مكان العمل (الفرع)</th>
+              <th>المسمى الوظيفي</th>
+              <th>القسم الرئيسي</th>
+              <th>القسم الفرعي</th>
+              <th>الفرع</th>
               <th>إجراء</th>
             </tr>
           </thead>
@@ -299,9 +368,9 @@
       <div id="managersList"></div>
     </div>
 
-    <!-- تبويب المخالفات والغياب والتأخير والتقييمات -->
+    <!-- تبويب المخالفات والغياب والتأخير والتقييمات مع الوقت والتاريخ -->
     <div id="recordsTab" class="card hidden">
-      <h3><span>التقارير والمخالفات المرفوعة من الأقسام</span></h3>
+      <h3><span>التقارير والمخالفات المرفوعة (مؤرخة بالوقت والتاريخ)</span></h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -309,6 +378,7 @@
               <th>الموظف</th>
               <th>النوع</th>
               <th>التفاصيل</th>
+              <th>التاريخ والوقت</th>
               <th>بواسطة</th>
               <th>الحالة</th>
               <th>قرار HR</th>
@@ -322,15 +392,16 @@
     <!-- تبويب استنساخ نسخة مخصصة -->
     <div id="cloneTab" class="card hidden">
       <h3><span>استنساخ رابط مخصص لمدير قسم بصلاحيات محددة</span></h3>
-      <p style="font-size:13px; color:var(--text-muted);">اختر القسم وحدد المسموحات، ثم انسخ الرابط المخصص وأرسله لمدير القسم ليفتح نسخته مباشرة.</p>
+      <p style="font-size:13px; color:var(--text-muted);">اختر القسم الرئيسي وحدد المسموحات، ثم انسخ الرابط المخصص وأرسله لمدير القسم.</p>
       <div class="grid-2">
         <div class="form-group">
-          <label>القسم المستهدف</label>
+          <label>القسم الرئيسي المستهدف</label>
           <select id="cloneDept">
-            <option value="قسم الإنتاج">قسم الإنتاج</option>
-            <option value="قسم الشاي والمشروبات">قسم الشاي والمشروبات</option>
-            <option value="قسم المطبخ الشرقي">قسم المطبخ الشرقي</option>
-            <option value="قسم الصالة والضيافة">قسم الصالة والضيافة</option>
+            <option value="الإنتاج">قسم الإنتاج (فحمي)</option>
+            <option value="المبيعات">قسم المبيعات (أحمر)</option>
+            <option value="النظافة">قسم النظافة (أصفر)</option>
+            <option value="الكواشير">قسم الكواشير (أبيض)</option>
+            <option value="المعمل">قسم المعمل</option>
           </select>
         </div>
         <div class="form-group">
@@ -350,7 +421,7 @@
       </div>
       <button class="btn btn-primary" onclick="generateClonedLink()">توليد رابط النسخة المخصصة 🔗</button>
       <div id="clonedResult" class="hidden" style="margin-top:12px; background:#f8f6f0; padding:12px; border-radius:10px; border:1px solid var(--gold);">
-        <div style="font-size:12px; font-weight:800; margin-bottom:6px;">تم تجهيز النسخة المخصصة (متصلة بالسحابة تلقائياً):</div>
+        <div style="font-size:12px; font-weight:800; margin-bottom:6px;">تم تجهيز الرابط المخصص (متصل بالسحابة تلقائياً):</div>
         <input type="text" id="clonedUrlInput" readonly onclick="this.select()">
         <button class="btn btn-sm btn-dark" style="margin-top:8px;" onclick="copyClonedUrl()">نسخ الرابط وإرساله</button>
       </div>
@@ -362,7 +433,7 @@
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
-          <span class="tag tag-approved" id="mgrDeptBadge">قسم الإنتاج</span>
+          <span class="tag tag-approved" id="mgrDeptBadge">الإنتاج</span>
           <h3 style="margin:6px 0 0;" id="mgrWelcomeName">مرحباً، مسؤول القسم</h3>
         </div>
         <span style="font-size:12px; color:var(--text-muted);" id="mgrBranchLabel">فرع مأرب الرئيسي</span>
@@ -370,10 +441,10 @@
     </div>
 
     <div class="card">
-      <h3><span>رفع تقرير / إجراء للموظف (مباشرة إلى HR)</span></h3>
+      <h3><span>رفع مخالفة / إجراء للموظف (يُسجّل تلقائياً بالوقت والتاريخ)</span></h3>
       <div class="grid-2">
         <div class="form-group">
-          <label>اختر الموظف (أو ابحث بالرقم الوظيفي)</label>
+          <label>اختر الموظف</label>
           <select id="mgrEmpSelect"></select>
         </div>
         <div class="form-group">
@@ -392,44 +463,58 @@
       <h3><span>موظفو قسمك</span></h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>الرقم الوظيفي</th><th>الاسم</th><th>الفرع</th></tr></thead>
+          <thead><tr><th>الرقم الوظيفي</th><th>الاسم</th><th>المسمى الوظيفي</th><th>القسم الفرعي</th><th>الفرع</th></tr></thead>
           <tbody id="mgrEmpTable"></tbody>
         </table>
       </div>
     </div>
   </div>
 
+  <!-- التوقيع الرسمي في أسفل القائمة الرئيسية -->
+  <footer class="app-footer">
+    <div class="sig-box">من إعداد وتصميم هاني جعره</div>
+  </footer>
+
   <!-- زر المساعد الصوتي بالذكاء الاصطناعي -->
-  <button class="ai-fab" id="voiceAiBtn" onclick="toggleVoiceAI()">🎙️ أمر صوتي AI</button>
+  <button class="ai-fab hidden" id="voiceAiBtn" onclick="toggleVoiceAI()">🎙️ أمر صوتي AI</button>
 
   <!-- نافذة حالة السحابة -->
   <div class="modal" id="firebaseModal">
     <div class="modal-box">
-      <h3>☁️ حالة الاتصال بالسحابة (Firebase)</h3>
+      <h3>☁️ حالة الاتصال بالسحابة</h3>
       <p style="font-size:13px; color:#15803d; font-weight:700;">
-        ✅ النظام مبرمج ومربوط تلقائياً بمشروع السحابة: <b>qwer-39c74</b>
-      </p>
-      <p style="font-size:12px; color:var(--text-muted); line-height:1.6;">
-        جميع الطلبات والموظفين والمخالفات تتزامن الآن لحظياً عبر الإنترنت بين هواتف مسؤولي الأقسام وهاتفك.
+        ✅ النظام متصل بنجاح بالسحابة الحية لشركة المذاق اليمني.
       </p>
       <button class="btn btn-primary" onclick="closeModal('firebaseModal')">إغلاق</button>
     </div>
   </div>
 
-  <!-- نافذة إضافة موظف -->
+  <!-- نافذة إضافة موظف (مع التوزيع التلقائي حسب المسمى الوظيفي) -->
   <div class="modal" id="addEmpModal">
     <div class="modal-box">
-      <h3>➕ إضافة موظف جديد</h3>
+      <h3>➕ إضافة موظف جديد (توزيع تلقائي ذكي)</h3>
       <div class="form-group"><label>الرقم الوظيفي</label><input type="text" id="newEmpId" placeholder="مثال: 1005"></div>
       <div class="form-group"><label>اسم الموظف الكامل</label><input type="text" id="newEmpName" placeholder="الاسم الرباعي"></div>
       <div class="form-group">
-        <label>القسم</label>
-        <select id="newEmpDept">
-          <option value="قسم الإنتاج">قسم الإنتاج</option>
-          <option value="قسم الشاي والمشروبات">قسم الشاي والمشروبات</option>
-          <option value="قسم المطبخ الشرقي">قسم المطبخ الشرقي</option>
-          <option value="قسم الصالة والضيافة">قسم الصالة والضيافة</option>
-        </select>
+        <label>المسمى الوظيفي (يحدد القسم تلقائياً)</label>
+        <input type="text" id="newEmpTitle" placeholder="مثال: معلم شواية، كاشير، عامل مغاسل، سائق توصيل..." oninput="previewAutoDept()">
+        <small id="autoDeptPreview" style="color:#b45309; font-weight:700; display:block; margin-top:4px;"></small>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>القسم الرئيسي</label>
+          <select id="newEmpMainDept" onchange="populateSubDeptSelect()">
+            <option value="الإنتاج">الإنتاج</option>
+            <option value="المبيعات">المبيعات</option>
+            <option value="النظافة">النظافة</option>
+            <option value="الكواشير">الكواشير</option>
+            <option value="المعمل">المعمل</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>القسم الفرعي</label>
+          <select id="newEmpSubDept"></select>
+        </div>
       </div>
       <div class="form-group">
         <label>مكان العمل (الفرع)</label>
@@ -446,20 +531,24 @@
     </div>
   </div>
 
-  <!-- نافذة الاستيراد الجماعي -->
+  <!-- نافذة الاستيراد الجماعي من Excel -->
   <div class="modal" id="bulkImportModal">
     <div class="modal-box">
-      <h3>📥 استيراد قائمة الموظفين دفعة واحدة</h3>
-      <p style="font-size:12px; color:var(--text-muted);">الصق البيانات من Excel أو واتساب بهذا التنسيق في كل سطر:<br><b>الرقم الوظيفي , الاسم , القسم , الفرع</b></p>
-      <textarea id="bulkText" rows="6" placeholder="1010, أحمد علي صالح, قسم الإنتاج, فرع مأرب الرئيسي&#10;1011, سالم محمد يحيى, قسم الشاي والمشروبات, فرع مأرب الرئيسي"></textarea>
+      <h3>📥 استيراد الموظفين من Excel (توزيع تلقائي للأقسام)</h3>
+      <p style="font-size:12px; color:var(--text-muted); line-height:1.6;">
+        انسخ الأعمدة من ملف Excel مباشرة والصقها هنا بهذا الترتيب في كل سطر:<br>
+        <b>الرقم الوظيفي , الاسم , المسمى الوظيفي , الفرع</b><br>
+        <span style="color:#15803d;">* سيقوم النظام تلقائياً بقراءة المسمى الوظيفي ونقل كل موظف إلى قسمه الرئيسي والفرعي!</span>
+      </p>
+      <textarea id="bulkText" rows="7" placeholder="1010, أحمد علي صالح, معلم شواية, فرع مأرب الرئيسي&#10;1011, سالم محمد يحيى, كاشير صالة, فرع مأرب الرئيسي&#10;1012, ناصر قاسم عبده, عامل مغاسل, فرع مأرب الرئيسي&#10;1013, عادل حمود, سائق توصيل, فرع مأرب الرئيسي"></textarea>
       <div style="display:flex; gap:8px; margin-top:10px;">
-        <button class="btn btn-primary" onclick="processBulkImport()">إضافة الجميع</button>
-        <button class="btn btn-outline" style="margin:0;" onclick="closeModal('bulkImportModal')">إغلاق</button>
+        <button class="btn btn-primary" onclick="processBulkImport()">استيراد وتوزيع الموظفين تلقائياً</button>
+        <button class="btn btn-outline" style="margin:0;" onclick="closeModal('bulkImportModal')">إلغاء</button>
       </div>
     </div>
   </div>
 
-  <!-- نافذة تصدير كود طلب التسجيل (جسر الطوارئ / واتساب) -->
+  <!-- نافذة تصدير كود طلب التسجيل -->
   <div class="modal" id="exportReqModal">
     <div class="modal-box">
       <h3>✅ تم إرسال طلب الحساب بنجاح</h3>
@@ -476,7 +565,6 @@
   <div class="modal" id="importReqModal">
     <div class="modal-box">
       <h3>📲 استيراد طلب تسجيل مسؤول قسم</h3>
-      <p style="font-size:12px; color:var(--text-muted);">الصق كود الطلب المرسل إليك من مسؤول القسم:</p>
       <textarea id="importReqInput" rows="4" dir="ltr" placeholder="الصق الكود هنا..."></textarea>
       <div style="display:flex; gap:8px; margin-top:10px;">
         <button class="btn btn-primary" onclick="importManagerCode()">استيراد وعرض للاعتماد</button>
@@ -491,7 +579,122 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 
   <script>
-    // إعدادات السحابة المدمجة تلقائياً لمشروع شركة المذاق اليمني
+    const HR_ADMIN_EMAIL = "glad@almathaq.com";
+    const HR_ADMIN_PASS  = "Hani@2026";
+
+    // الهيكلة الشجرية المعتمدة للأقسام الرئيسية والفرعية وألوانها
+    const DEPT_STRUCTURE = {
+      "الإنتاج": {
+        label: "قسم الإنتاج",
+        colorClass: "dept-prod",
+        drawerTheme: "prod-theme",
+        subs: [
+          "قسم الرز مع الممداد",
+          "قسم العصائر",
+          "قسم الشاهي",
+          "قسم البروست",
+          "قسم تقطيع الخضار",
+          "قسم تقطيع الدجاج",
+          "قسم المضغوط",
+          "قسم الشواية",
+          "قسم تجهيز الرز",
+          "قسم التجميعات (الحار والبارد / السفري / المحلي / العوائل)",
+          "قسم الحلويات",
+          "قسم مطبخ العمال"
+        ]
+      },
+      "المبيعات": {
+        label: "قسم المبيعات",
+        colorClass: "dept-sales",
+        drawerTheme: "sales-theme",
+        subs: [
+          "قسم السفري",
+          "قسم التوصيل",
+          "قسم المحلي",
+          "قسم العوائل",
+          "قسم الفي اي بي (VIP)"
+        ]
+      },
+      "النظافة": {
+        label: "قسم النظافة",
+        colorClass: "dept-clean",
+        drawerTheme: "clean-theme",
+        subs: [
+          "المغاسل الكامل",
+          "النظافة العامة"
+        ]
+      },
+      "الكواشير": {
+        label: "قسم الكواشير",
+        colorClass: "dept-cashier",
+        drawerTheme: "cashier-theme",
+        subs: [
+          "كواشير الصالة والمحلي",
+          "كواشير السفري والتوصيل",
+          "كواشير العوائل والفي اي بي"
+        ]
+      },
+      "المعمل": {
+        label: "قسم المعمل",
+        colorClass: "dept-lab",
+        drawerTheme: "lab-theme",
+        subs: [
+          "المعمل المركزي"
+        ]
+      }
+    };
+
+    // محرك التصنيف الذكي التلقائي حسب المسمى الوظيفي عند الاستيراد من Excel
+    function classifyJobTitle(jobTitle) {
+      const t = (jobTitle || "").trim();
+      // 1. الكواشير
+      if (/كاشير|كواشير|محاسب صندوق|أمين صندوق/.test(t)) {
+        if (/سفري|توصيل/.test(t)) return { mainDept: "الكواشير", subDept: "كواشير السفري والتوصيل" };
+        if (/عوائل|في اي بي|vip/i.test(t)) return { mainDept: "الكواشير", subDept: "كواشير العوائل والفي اي بي" };
+        return { mainDept: "الكواشير", subDept: "كواشير الصالة والمحلي" };
+      }
+      // 2. النظافة والمغاسل
+      if (/نظاف|نضاف|مغاسل|غسيل|عامل نظافة|عامل مغاسل/.test(t)) {
+        if (/مغاسل|غسيل/.test(t)) return { mainDept: "النظافة", subDept: "المغاسل الكامل" };
+        return { mainDept: "النظافة", subDept: "النظافة العامة" };
+      }
+      // 3. المعمل
+      if (/معمل|تحضير مركزي|مخبز/.test(t)) {
+        return { mainDept: "المعمل", subDept: "المعمل المركزي" };
+      }
+      // 4. المبيعات
+      if (/مبيعات|سفري|توصيل|دليفري|سائق|محلي|صالة|مباشر|عوائل|في اي بي|vip|ويتر|مقدم طعام/i.test(t)) {
+        if (/توصيل|دليفري|سائق/.test(t)) return { mainDept: "المبيعات", subDept: "قسم التوصيل" };
+        if (/سفري/.test(t)) return { mainDept: "المبيعات", subDept: "قسم السفري" };
+        if (/عوائل/.test(t)) return { mainDept: "المبيعات", subDept: "قسم العوائل" };
+        if (/في اي بي|vip/i.test(t)) return { mainDept: "المبيعات", subDept: "قسم الفي اي بي (VIP)" };
+        return { mainDept: "المبيعات", subDept: "قسم المحلي" };
+      }
+      // 5. الإنتاج وفروعه
+      if (/ممداد|رز مع الممداد/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم الرز مع الممداد" };
+      if (/تجهيز الرز|رز/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم تجهيز الرز" };
+      if (/عصير|عصائر/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم العصائر" };
+      if (/شاهي|شاي|عدني/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم الشاهي" };
+      if (/بروست|برست/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم البروست" };
+      if (/خضار|سلط/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم تقطيع الخضار" };
+      if (/تقطيع دجاج|دجاج/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم تقطيع الدجاج" };
+      if (/مضغوط/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم المضغوط" };
+      if (/شواي|شواء|فحم/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم الشواية" };
+      if (/تجميع|حار|بارد/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم التجميعات (الحار والبارد / السفري / المحلي / العوائل)" };
+      if (/حلو|حلويات|كنافة|بسبوسة/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم الحلويات" };
+      if (/مطبخ العمال|عمال/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم مطبخ العمال" };
+
+      return { mainDept: "الإنتاج", subDept: "قسم الرز مع الممداد" };
+    }
+
+    // تنسيق الوقت والتاريخ بالعربية بدقة
+    function getFormattedDateTime() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('ar-YE', { year: 'numeric', month: '2-digit', day: '2-digit' });
+      const timeStr = now.toLocaleTimeString('ar-YE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      return `${dateStr} - ${timeStr}`;
+    }
+
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyAacCUVgpo7hlIS7OsgMxucAfaQ4yHhLfI",
       authDomain: "qwer-39c74.firebaseapp.com",
@@ -503,50 +706,44 @@
     };
 
     let state = {
-      employees: JSON.parse(localStorage.getItem('am_emps')) || [
-        { id: '1001', name: 'محمد عبدالله القباطي', dept: 'قسم الإنتاج', branch: 'فرع مأرب الرئيسي' },
-        { id: '1002', name: 'علي أحمد السالمي', dept: 'قسم الشاي والمشروبات', branch: 'فرع مأرب الرئيسي' },
-        { id: '1003', name: 'ياسر صالح الحداد', dept: 'قسم المطبخ الشرقي', branch: 'فرع صنعاء - حدة' },
-        { id: '1004', name: 'طارق يحيى العواضي', dept: 'قسم الصالة والضيافة', branch: 'فرع مأرب الرئيسي' }
+      employees: JSON.parse(localStorage.getItem('am_emps_v2')) || [
+        { id: '1001', name: 'محمد عبدالله القباطي', title: 'معلم شواية', mainDept: 'الإنتاج', subDept: 'قسم الشواية', branch: 'فرع مأرب الرئيسي' },
+        { id: '1002', name: 'علي أحمد السالمي', title: 'معلم شاهي وعصائر', mainDept: 'الإنتاج', subDept: 'قسم الشاهي', branch: 'فرع مأرب الرئيسي' },
+        { id: '1003', name: 'ياسر صالح الحداد', title: 'سائق توصيل', mainDept: 'المبيعات', subDept: 'قسم التوصيل', branch: 'فرع مأرب الرئيسي' },
+        { id: '1004', name: 'طارق يحيى العواضي', title: 'عامل مغاسل', mainDept: 'النظافة', subDept: 'المغاسل الكامل', branch: 'فرع مأرب الرئيسي' },
+        { id: '1005', name: 'سالم ناصر البعداني', title: 'كاشير صالة', mainDept: 'الكواشير', subDept: 'كواشير الصالة والمحلي', branch: 'فرع مأرب الرئيسي' },
+        { id: '1006', name: 'ماجد عبده الوصابي', title: 'فني تحضير معمل', mainDept: 'المعمل', subDept: 'المعمل المركزي', branch: 'المعمل المركزي' }
       ],
-      managers: JSON.parse(localStorage.getItem('am_mgrs')) || [
-        {
-          id: 'mgr_1', name: 'أ. خالد الريمي', email: 'khaled@almathaq.com', pass: '123456',
-          dept: 'قسم الشاي والمشروبات', branch: 'فرع مأرب الرئيسي', status: 'pending',
-          perms: { violations: true, absence: true, late: true, eval: true }
-        }
-      ],
-      records: JSON.parse(localStorage.getItem('am_recs')) || [
-        { id: 'rec_1', empId: '1002', empName: 'علي أحمد السالمي', type: 'تأخير', note: 'تأخر عن الوردية الصباحية 25 دقيقة', by: 'أ. خالد الريمي', status: 'pending' }
-      ],
-      currentUser: null
+      managers: JSON.parse(localStorage.getItem('am_mgrs_v2')) || [],
+      records: JSON.parse(localStorage.getItem('am_recs_v2')) || [],
+      currentUser: null,
+      activeMainDept: null,
+      activeSubDept: null
     };
 
     let db = null;
-    let auth = null;
     let isCloudConnected = false;
 
     function initCloud() {
       try {
         if (!firebase.apps.length) firebase.initializeApp(DEFAULT_FIREBASE_CONFIG);
         db = firebase.firestore();
-        auth = firebase.auth();
         isCloudConnected = true;
         document.getElementById('cloudDot').classList.add('online');
         document.getElementById('cloudStatusText').innerText = 'متصل بالسحابة الحية (Firebase Online)';
         startRealtimeSync();
       } catch (err) {
-        console.error('Firebase Init Error:', err);
         document.getElementById('cloudStatusText').innerText = 'وضع العمل المحلي (Offline)';
       }
 
       const urlParams = new URLSearchParams(window.location.search);
       const cloneDept = urlParams.get('dept');
-      if (cloneDept) {
+      if (cloneDept && DEPT_STRUCTURE[cloneDept]) {
         document.getElementById('regDept').value = cloneDept;
         if (urlParams.get('branch')) document.getElementById('regBranch').value = urlParams.get('branch');
         switchAuthTab('register');
       }
+      populateSubDeptSelect();
       updateStats();
     }
 
@@ -555,7 +752,7 @@
       db.collection('employees').onSnapshot(snap => {
         if (!snap.empty) {
           state.employees = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          saveLocal(); renderEmployees(); updateStats();
+          saveLocal(); renderDeptHub(); renderEmployees(); updateStats();
         }
       });
       db.collection('managers').onSnapshot(snap => {
@@ -573,17 +770,78 @@
     }
 
     function saveLocal() {
-      localStorage.setItem('am_emps', JSON.stringify(state.employees));
-      localStorage.setItem('am_mgrs', JSON.stringify(state.managers));
-      localStorage.setItem('am_recs', JSON.stringify(state.records));
+      localStorage.setItem('am_emps_v2', JSON.stringify(state.employees));
+      localStorage.setItem('am_mgrs_v2', JSON.stringify(state.managers));
+      localStorage.setItem('am_recs_v2', JSON.stringify(state.records));
     }
 
     function updateStats() {
       document.getElementById('statEmps').innerText = state.employees.length + ' موظف';
-      const pendingMgrs = state.managers.filter(m => m.status === 'pending').length;
-      const pendingRecs = state.records.filter(r => r.status === 'pending').length;
-      document.getElementById('pendingMgrBadge').innerText = pendingMgrs;
-      document.getElementById('pendingRecBadge').innerText = pendingRecs;
+      document.getElementById('pendingMgrBadge').innerText = state.managers.filter(m => m.status === 'pending').length;
+      document.getElementById('pendingRecBadge').innerText = state.records.filter(r => r.status === 'pending').length;
+    }
+
+    /* رسم مربعات الأقسام الخمسة بألوانها (فحمي، أحمر، أصفر، أبيض، معمل) */
+    function renderDeptHub() {
+      const grid = document.getElementById('mainDeptsGrid');
+      grid.innerHTML = Object.keys(DEPT_STRUCTURE).map(key => {
+        const info = DEPT_STRUCTURE[key];
+        const count = state.employees.filter(e => e.mainDept === key).length;
+        const isSelected = state.activeMainDept === key;
+        return `
+          <div class="dept-card ${info.colorClass}" onclick="selectMainDept('${key}')" style="${isSelected ? 'outline: 3px solid #d49b38;' : ''}">
+            <div>
+              <h4>${info.label}</h4>
+              <small>يضم (${info.subs.length}) أقسام فرعية</small>
+            </div>
+            <span class="count-pill">${count} موظف • اضغط للفتح</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* فتح القوس الخاص بالأقسام الفرعية عند الضغط على مربع القسم */
+    function selectMainDept(key) {
+      if (state.activeMainDept === key && !state.activeSubDept) {
+        resetDeptFilter();
+        return;
+      }
+      state.activeMainDept = key;
+      state.activeSubDept = null;
+      const info = DEPT_STRUCTURE[key];
+      const drawer = document.getElementById('subDeptDrawer');
+      drawer.className = `sub-dept-panel ${info.drawerTheme}`;
+      drawer.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <b>📂 الأقسام الفرعية التابعة لـ (${info.label}):</b>
+          <button class="btn-mini" onclick="resetDeptFilter()">إغلاق القوس ✕</button>
+        </div>
+        <div class="sub-chips">
+          <div class="sub-chip active" onclick="selectSubDept(null, this)">الكل في ${info.label} (${state.employees.filter(e => e.mainDept === key).length})</div>
+          ${info.subs.map(sub => {
+            const subCount = state.employees.filter(e => e.mainDept === key && e.subDept === sub).length;
+            return `<div class="sub-chip" onclick="selectSubDept('${sub}', this)">${sub} (${subCount})</div>`;
+          }).join('')}
+        </div>
+      `;
+      drawer.classList.remove('hidden');
+      renderDeptHub();
+      renderEmployees();
+    }
+
+    function selectSubDept(subName, chipEl) {
+      state.activeSubDept = subName;
+      document.querySelectorAll('#subDeptDrawer .sub-chip').forEach(c => c.classList.remove('active'));
+      if (chipEl) chipEl.classList.add('active');
+      renderEmployees();
+    }
+
+    function resetDeptFilter() {
+      state.activeMainDept = null;
+      state.activeSubDept = null;
+      document.getElementById('subDeptDrawer').classList.add('hidden');
+      renderDeptHub();
+      renderEmployees();
     }
 
     function switchAuthTab(tab) {
@@ -612,8 +870,7 @@
       };
 
       state.managers.push(newMgr);
-      saveLocal();
-      updateStats();
+      saveLocal(); updateStats();
 
       if (isCloudConnected && db) {
         try {
@@ -632,8 +889,7 @@
 
     function sendReqWhatsapp() {
       const code = document.getElementById('exportedReqCode').value;
-      const text = encodeURIComponent(`طلب اعتماد حساب مسؤول قسم - شركة المذاق اليمني:\n${code}`);
-      window.open(`https://wa.me/?text=${text}`, '_blank');
+      window.open(`https://wa.me/?text=${encodeURIComponent('طلب اعتماد مسؤول قسم:\n' + code)}`, '_blank');
     }
 
     function importManagerCode() {
@@ -647,17 +903,17 @@
         if (isCloudConnected && db) db.collection('managers').doc(obj.id).set(obj);
         saveLocal(); renderManagers(); updateStats();
         closeModal('importReqModal');
-        alert(`تم استيراد طلب (${obj.name}) بنجاح! يمكنك الآن اعتماده وتحديد صلاحياته.`);
+        alert(`تم استيراد طلب (${obj.name}) بنجاح!`);
       } catch (e) {
-        alert('كود الطلب غير صالح، تأكد من نسخه بالكامل.');
+        alert('كود الطلب غير صالح.');
       }
     }
 
-    async function handleLogin() {
+    function handleLogin() {
       const email = document.getElementById('loginEmail').value.trim().toLowerCase();
       const pass = document.getElementById('loginPass').value.trim();
 
-      if (email === 'admin@almathaq.com' || email === 'hr@almathaq.com') {
+      if (email === HR_ADMIN_EMAIL && pass === HR_ADMIN_PASS) {
         return enterHrDashboard();
       }
 
@@ -669,25 +925,14 @@
       enterManagerDashboard(mgr);
     }
 
-    function quickDemoLogin(role) {
-      if (role === 'hr') enterHrDashboard();
-      else {
-        enterManagerDashboard({
-          name: 'مدير قسم الإنتاج (معاينة)',
-          dept: 'قسم الإنتاج',
-          branch: 'فرع مأرب الرئيسي',
-          perms: { violations: true, absence: true, late: true, eval: true }
-        });
-      }
-    }
-
     function enterHrDashboard() {
       state.currentUser = { role: 'hr' };
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('managerDashboard').classList.add('hidden');
       document.getElementById('hrDashboard').classList.remove('hidden');
       document.getElementById('logoutBtn').classList.remove('hidden');
-      renderEmployees(); renderManagers(); renderRecords(); updateStats();
+      document.getElementById('voiceAiBtn').classList.remove('hidden');
+      renderDeptHub(); renderEmployees(); renderManagers(); renderRecords(); updateStats();
     }
 
     function enterManagerDashboard(mgr) {
@@ -696,17 +941,15 @@
       document.getElementById('hrDashboard').classList.add('hidden');
       document.getElementById('managerDashboard').classList.remove('hidden');
       document.getElementById('logoutBtn').classList.remove('hidden');
+      document.getElementById('voiceAiBtn').classList.add('hidden');
 
       document.getElementById('mgrWelcomeName').innerText = 'مرحباً، ' + mgr.name;
-      document.getElementById('mgrDeptBadge').innerText = mgr.dept;
+      document.getElementById('mgrDeptBadge').innerText = 'قسم ' + mgr.dept;
       document.getElementById('mgrBranchLabel').innerText = mgr.branch;
 
-      const deptEmps = state.employees.filter(e => e.dept === mgr.dept);
-      const sel = document.getElementById('mgrEmpSelect');
-      sel.innerHTML = deptEmps.map(e => `<option value="${e.id}">${e.id} - ${e.name}</option>`).join('');
-      document.getElementById('mgrEmpTable').innerHTML = deptEmps.map(e =>
-        `<tr><td><b>${e.id}</b></td><td>${e.name}</td><td>${e.branch}</td></tr>`
-      ).join('');
+      const deptEmps = state.employees.filter(e => e.mainDept === mgr.dept);
+      document.getElementById('mgrEmpSelect').innerHTML = deptEmps.map(e => `<option value="${e.id}">${e.id} - ${e.name} (${e.subDept})</option>`).join('');
+      document.getElementById('mgrEmpTable').innerHTML = deptEmps.map(e => `<tr><td><b>${e.id}</b></td><td>${e.name}</td><td>${e.title || '-'}</td><td>${e.subDept}</td><td>${e.branch}</td></tr>`).join('');
 
       const actSel = document.getElementById('mgrActionType');
       actSel.innerHTML = '';
@@ -721,6 +964,7 @@
       document.getElementById('hrDashboard').classList.add('hidden');
       document.getElementById('managerDashboard').classList.add('hidden');
       document.getElementById('logoutBtn').classList.add('hidden');
+      document.getElementById('voiceAiBtn').classList.add('hidden');
       document.getElementById('authScreen').classList.remove('hidden');
     }
 
@@ -733,59 +977,98 @@
 
     function renderEmployees() {
       const q = document.getElementById('empSearchInput').value.trim().toLowerCase();
-      const deptFilter = document.getElementById('empDeptFilter').value;
-      const filtered = state.employees.filter(e =>
-        (!deptFilter || e.dept === deptFilter) &&
-        (e.name.toLowerCase().includes(q) || e.id.toLowerCase().includes(q))
-      );
+      const filtered = state.employees.filter(e => {
+        const matchMain = !state.activeMainDept || e.mainDept === state.activeMainDept;
+        const matchSub = !state.activeSubDept || e.subDept === state.activeSubDept;
+        const matchQuery = !q ||
+          e.name.toLowerCase().includes(q) ||
+          e.id.toLowerCase().includes(q) ||
+          (e.title && e.title.toLowerCase().includes(q)) ||
+          (e.subDept && e.subDept.toLowerCase().includes(q));
+        return matchMain && matchSub && matchQuery;
+      });
+
       document.getElementById('empTableBody').innerHTML = filtered.map(e => `
         <tr>
           <td><b>${e.id}</b></td>
           <td>${e.name}</td>
-          <td>${e.dept}</td>
+          <td>${e.title || '-'}</td>
+          <td><span class="tag" style="background:#f3f4f6; color:#111827;">${e.mainDept}</span></td>
+          <td>${e.subDept}</td>
           <td>${e.branch}</td>
           <td><button class="btn btn-sm btn-danger" onclick="deleteEmployee('${e.id}')">حذف</button></td>
         </tr>
       `).join('');
     }
 
+    function populateSubDeptSelect() {
+      const mainKey = document.getElementById('newEmpMainDept').value;
+      const subs = DEPT_STRUCTURE[mainKey].subs;
+      document.getElementById('newEmpSubDept').innerHTML = subs.map(s => `<option value="${s}">${s}</option>`).join('');
+    }
+
+    function previewAutoDept() {
+      const title = document.getElementById('newEmpTitle').value;
+      if (!title.trim()) {
+        document.getElementById('autoDeptPreview').innerText = '';
+        return;
+      }
+      const res = classifyJobTitle(title);
+      document.getElementById('newEmpMainDept').value = res.mainDept;
+      populateSubDeptSelect();
+      document.getElementById('newEmpSubDept').value = res.subDept;
+      document.getElementById('autoDeptPreview').innerText = `✨ التوجيه التلقائي: قسم ${res.mainDept} ← ${res.subDept}`;
+    }
+
     function addEmployee() {
       const id = document.getElementById('newEmpId').value.trim();
       const name = document.getElementById('newEmpName').value.trim();
-      const dept = document.getElementById('newEmpDept').value;
+      const title = document.getElementById('newEmpTitle').value.trim();
+      const mainDept = document.getElementById('newEmpMainDept').value;
+      const subDept = document.getElementById('newEmpSubDept').value;
       const branch = document.getElementById('newEmpBranch').value;
       if (!id || !name) return alert('أدخل الرقم الوظيفي واسم الموظف');
 
-      const emp = { id, name, dept, branch };
+      const emp = { id, name, title, mainDept, subDept, branch };
       state.employees.push(emp);
       if (isCloudConnected && db) db.collection('employees').doc(id).set(emp);
-      saveLocal(); renderEmployees(); updateStats();
+      saveLocal(); renderDeptHub(); renderEmployees(); updateStats();
       closeModal('addEmpModal');
     }
 
     function deleteEmployee(id) {
       state.employees = state.employees.filter(e => e.id !== id);
       if (isCloudConnected && db) db.collection('employees').doc(id).delete();
-      saveLocal(); renderEmployees(); updateStats();
+      saveLocal(); renderDeptHub(); renderEmployees(); updateStats();
     }
 
+    /* استيراد Excel وتوزيع الموظفين تلقائياً حسب المسمى الوظيفي */
     function processBulkImport() {
       const lines = document.getElementById('bulkText').value.trim().split('\n');
+      let importedCount = 0;
       lines.forEach(line => {
-        const parts = line.split(',').map(s => s.trim());
+        const parts = line.split(/,|\t/).map(s => s.trim());
         if (parts.length >= 2 && parts[0] && parts[1]) {
+          const id = parts[0];
+          const name = parts[1];
+          const title = parts[2] || '';
+          const branch = parts[3] || 'فرع مأرب الرئيسي';
+          const classified = classifyJobTitle(title);
+
           const emp = {
-            id: parts[0],
-            name: parts[1],
-            dept: parts[2] || 'قسم الإنتاج',
-            branch: parts[3] || 'فرع مأرب الرئيسي'
+            id, name, title,
+            mainDept: classified.mainDept,
+            subDept: classified.subDept,
+            branch
           };
           state.employees.push(emp);
           if (isCloudConnected && db) db.collection('employees').doc(emp.id).set(emp);
+          importedCount++;
         }
       });
-      saveLocal(); renderEmployees(); updateStats();
+      saveLocal(); renderDeptHub(); renderEmployees(); updateStats();
       closeModal('bulkImportModal');
+      alert(`تم استيراد وتوزيع (${importedCount}) موظف تلقائياً على أقسامهم حسب المسمى الوظيفي!`);
     }
 
     function renderManagers() {
@@ -799,145 +1082,4 @@
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
             <div>
               <b>${m.name}</b> <span style="font-size:12px; color:#666;">(${m.email})</span>
-              <div style="font-size:12px; color:#b45309; font-weight:700;">${m.dept} - ${m.branch}</div>
-            </div>
-            <div>
-              <span class="tag ${m.status === 'approved' ? 'tag-approved' : m.status === 'rejected' ? 'tag-rejected' : 'tag-pending'}">
-                ${m.status === 'approved' ? 'معتمد' : m.status === 'rejected' ? 'موقوف' : 'بانتظار الموافقة'}
-              </span>
-            </div>
-          </div>
-          <div class="perm-grid">
-            <label class="perm-item"><input type="checkbox" ${m.perms.violations?'checked':''} onchange="togglePerm(${idx},'violations',this.checked)"> رفع المخالفات</label>
-            <label class="perm-item"><input type="checkbox" ${m.perms.absence?'checked':''} onchange="togglePerm(${idx},'absence',this.checked)"> تسجيل الغياب</label>
-            <label class="perm-item"><input type="checkbox" ${m.perms.late?'checked':''} onchange="togglePerm(${idx},'late',this.checked)"> تسجيل التأخير</label>
-            <label class="perm-item"><input type="checkbox" ${m.perms.eval?'checked':''} onchange="togglePerm(${idx},'eval',this.checked)"> رفع التقييمات</label>
-          </div>
-          <div style="display:flex; gap:6px; margin-top:8px;">
-            <button class="btn btn-sm btn-success" onclick="setManagerStatus(${idx}, 'approved')">✅ قبول واعتماد الحساب</button>
-            <button class="btn btn-sm btn-danger" onclick="setManagerStatus(${idx}, 'rejected')">❌ رفض / إيقاف</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function togglePerm(idx, key, val) {
-      state.managers[idx].perms[key] = val;
-      if (isCloudConnected && db) db.collection('managers').doc(state.managers[idx].id).set(state.managers[idx]);
-      saveLocal();
-    }
-
-    function setManagerStatus(idx, status) {
-      state.managers[idx].status = status;
-      if (isCloudConnected && db) db.collection('managers').doc(state.managers[idx].id).set(state.managers[idx]);
-      saveLocal(); renderManagers(); updateStats();
-    }
-
-    function submitManagerReport() {
-      const empId = document.getElementById('mgrEmpSelect').value;
-      const type = document.getElementById('mgrActionType').value;
-      const note = document.getElementById('mgrActionNote').value.trim();
-      if (!empId || !note) return alert('اختر الموظف واكتب التفاصيل أولاً');
-
-      const emp = state.employees.find(e => e.id === empId);
-      const rec = {
-        id: 'rec_' + Date.now(),
-        empId,
-        empName: emp ? emp.name : empId,
-        type, note,
-        by: state.currentUser.data.name,
-        status: 'pending'
-      };
-      state.records.unshift(rec);
-      if (isCloudConnected && db) db.collection('records').doc(rec.id).set(rec);
-      saveLocal(); updateStats();
-      document.getElementById('mgrActionNote').value = '';
-      alert('تم رفع التقرير بنجاح إلى إدارة الموارد البشرية!');
-    }
-
-    function renderRecords() {
-      document.getElementById('recordsTableBody').innerHTML = state.records.map((r, idx) => `
-        <tr>
-          <td><b>${r.empName}</b> (${r.empId})</td>
-          <td>${r.type}</td>
-          <td>${r.note}</td>
-          <td>${r.by}</td>
-          <td><span class="tag ${r.status === 'approved' ? 'tag-approved' : r.status === 'rejected' ? 'tag-rejected' : 'tag-pending'}">
-            ${r.status === 'approved' ? 'معتمد' : r.status === 'rejected' ? 'مرفوض' : 'معلق'}
-          </span></td>
-          <td>
-            <button class="btn btn-sm btn-success" onclick="setRecordStatus(${idx}, 'approved')">اعتماد</button>
-            <button class="btn btn-sm btn-danger" onclick="setRecordStatus(${idx}, 'rejected')">رفض</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function setRecordStatus(idx, status) {
-      state.records[idx].status = status;
-      if (isCloudConnected && db) db.collection('records').doc(state.records[idx].id).set(state.records[idx]);
-      saveLocal(); renderRecords(); updateStats();
-    }
-
-    function generateClonedLink() {
-      const dept = encodeURIComponent(document.getElementById('cloneDept').value);
-      const branch = encodeURIComponent(document.getElementById('cloneBranch').value);
-      let url = `${location.origin}${location.pathname}?dept=${dept}&branch=${branch}`;
-      document.getElementById('clonedUrlInput').value = url;
-      document.getElementById('clonedResult').classList.remove('hidden');
-    }
-
-    function copyClonedUrl() {
-      const inp = document.getElementById('clonedUrlInput');
-      inp.select();
-      document.execCommand('copy');
-      alert('تم نسخ رابط النسخة المخصصة بنجاح!');
-    }
-
-    function toggleVoiceAI() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) return alert('المتصفح لا يدعم التعرف الصوتي المباشر، افتح التطبيق في Google Chrome.');
-      const rec = new SpeechRec();
-      rec.lang = 'ar-SA';
-      const btn = document.getElementById('voiceAiBtn');
-      btn.classList.add('listening');
-      btn.innerText = '🎧 جاري الاستماع لأمرك...';
-
-      rec.onresult = (e) => {
-        const cmd = e.results[0][0].transcript;
-        processVoiceCommand(cmd);
-      };
-      rec.onend = () => {
-        btn.classList.remove('listening');
-        btn.innerText = '🎙️ أمر صوتي AI';
-      };
-      rec.start();
-    }
-
-    function processVoiceCommand(cmd) {
-      if (cmd.includes('اقبل') || cmd.includes('اعتمد')) {
-        const idx = state.managers.findIndex(m => cmd.includes(m.name.split(' ')[1] || m.name) || m.status === 'pending');
-        if (idx >= 0) {
-          setManagerStatus(idx, 'approved');
-          alert(`تم تنفيذ أمرك الصوتي: اعتماد حساب ${state.managers[idx].name}`);
-          return;
-        }
-      }
-      if (cmd.includes('ارفض') || cmd.includes('اوقف')) {
-        const idx = state.managers.findIndex(m => cmd.includes(m.name.split(' ')[1] || m.name) || m.status === 'pending');
-        if (idx >= 0) {
-          setManagerStatus(idx, 'rejected');
-          alert(`تم تنفيذ أمرك الصوتي: إيقاف حساب ${state.managers[idx].name}`);
-          return;
-        }
-      }
-      alert('سمعت أمرك: "' + cmd + '". جرب قول: "اقبل حساب خالد" أو "ارفض حساب خالد".');
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-    initCloud();
-  </script>
-</body>
-</html>
+              <div style="font-size:1
