@@ -90,19 +90,14 @@
       border-radius: 99px; font-size: 11px; font-weight: 800;
     }
 
-    /* 1. الإنتاج: فحمي */
     .dept-prod { background: #262626; color: #ffffff; border: 2px solid #404040; }
     .dept-prod .count-pill { background: rgba(255,255,255,0.16); color: #f3c669; }
-    /* 2. المبيعات: أحمر */
     .dept-sales { background: #b91c1c; color: #ffffff; border: 2px solid #991b1b; }
     .dept-sales .count-pill { background: rgba(255,255,255,0.2); color: #fff; }
-    /* 3. النظافة: أصفر */
     .dept-clean { background: #facc15; color: #1c1917; border: 2px solid #eab308; }
     .dept-clean .count-pill { background: rgba(0,0,0,0.12); color: #1c1917; }
-    /* 4. الكواشير: أبيض */
     .dept-cashier { background: #ffffff; color: #1f1c18; border: 2px solid #cbd5e1; }
     .dept-cashier .count-pill { background: #f1f5f9; color: #334155; }
-    /* 5. المعمل: مستقل */
     .dept-lab { background: #1e293b; color: #f8fafc; border: 2px solid #475569; }
     .dept-lab .count-pill { background: rgba(255,255,255,0.15); color: #38bdf8; }
 
@@ -227,7 +222,7 @@
       <span id="cloudStatusText">جاري الاتصال بالسحابة الحية...</span>
     </div>
     <div style="display:flex; gap:6px;">
-      <button class="btn-mini gold" onclick="openModal('firebaseModal')">☁️ السحابة</button>
+      <button class="btn-mini gold" onclick="syncFromCloud(true)">🔄 تحديث السحابة</button>
       <button class="btn-mini hidden" id="logoutBtn" onclick="logout()">خروج</button>
     </div>
   </div>
@@ -330,10 +325,7 @@
         </div>
       </h3>
 
-      <!-- مربعات الأقسام الرئيسية الملونة -->
       <div class="dept-hub-grid" id="mainDeptsGrid"></div>
-
-      <!-- لوحة عرض الأقسام الفرعية داخل القوس عند الضغط -->
       <div id="subDeptDrawer" class="hidden"></div>
 
       <div class="grid-2" style="margin-bottom:12px;">
@@ -368,7 +360,7 @@
       <div id="managersList"></div>
     </div>
 
-    <!-- تبويب المخالفات والغياب والتأخير والتقييمات مع الوقت والتاريخ -->
+    <!-- تبويب المخالفات والغياب والتأخير والتقييمات -->
     <div id="recordsTab" class="card hidden">
       <h3><span>التقارير والمخالفات المرفوعة (مؤرخة بالوقت والتاريخ)</span></h3>
       <div class="table-wrap">
@@ -478,18 +470,7 @@
   <!-- زر المساعد الصوتي بالذكاء الاصطناعي -->
   <button class="ai-fab hidden" id="voiceAiBtn" onclick="toggleVoiceAI()">🎙️ أمر صوتي AI</button>
 
-  <!-- نافذة حالة السحابة -->
-  <div class="modal" id="firebaseModal">
-    <div class="modal-box">
-      <h3>☁️ حالة الاتصال بالسحابة</h3>
-      <p style="font-size:13px; color:#15803d; font-weight:700;">
-        ✅ النظام متصل بنجاح بالسحابة الحية لشركة المذاق اليمني.
-      </p>
-      <button class="btn btn-primary" onclick="closeModal('firebaseModal')">إغلاق</button>
-    </div>
-  </div>
-
-  <!-- نافذة إضافة موظف (مع التوزيع التلقائي حسب المسمى الوظيفي) -->
+  <!-- نافذة إضافة موظف -->
   <div class="modal" id="addEmpModal">
     <div class="modal-box">
       <h3>➕ إضافة موظف جديد (توزيع تلقائي ذكي)</h3>
@@ -537,10 +518,9 @@
       <h3>📥 استيراد الموظفين من Excel (توزيع تلقائي للأقسام)</h3>
       <p style="font-size:12px; color:var(--text-muted); line-height:1.6;">
         انسخ الأعمدة من ملف Excel مباشرة والصقها هنا بهذا الترتيب في كل سطر:<br>
-        <b>الرقم الوظيفي , الاسم , المسمى الوظيفي , الفرع</b><br>
-        <span style="color:#15803d;">* سيقوم النظام تلقائياً بقراءة المسمى الوظيفي ونقل كل موظف إلى قسمه الرئيسي والفرعي!</span>
+        <b>الرقم الوظيفي , الاسم , المسمى الوظيفي , الفرع</b>
       </p>
-      <textarea id="bulkText" rows="7" placeholder="1010, أحمد علي صالح, معلم شواية, فرع مأرب الرئيسي&#10;1011, سالم محمد يحيى, كاشير صالة, فرع مأرب الرئيسي&#10;1012, ناصر قاسم عبده, عامل مغاسل, فرع مأرب الرئيسي&#10;1013, عادل حمود, سائق توصيل, فرع مأرب الرئيسي"></textarea>
+      <textarea id="bulkText" rows="7" placeholder="1010, أحمد علي صالح, معلم شواية, فرع مأرب الرئيسي&#10;1011, سالم محمد يحيى, كاشير صالة, فرع مأرب الرئيسي"></textarea>
       <div style="display:flex; gap:8px; margin-top:10px;">
         <button class="btn btn-primary" onclick="processBulkImport()">استيراد وتوزيع الموظفين تلقائياً</button>
         <button class="btn btn-outline" style="margin:0;" onclick="closeModal('bulkImportModal')">إلغاء</button>
@@ -551,8 +531,8 @@
   <!-- نافذة تصدير كود طلب التسجيل -->
   <div class="modal" id="exportReqModal">
     <div class="modal-box">
-      <h3>✅ تم إرسال طلب الحساب بنجاح</h3>
-      <p style="font-size:13px; color:#444;">تم رفع طلبك سحابياً لإدارة الموارد البشرية. كما يمكنك إرسال كود التأكيد السريع عبر واتساب:</p>
+      <h3>✅ تم تجهيز كود طلب الحساب</h3>
+      <p style="font-size:13px; color:#444;">أرسل هذا الكود عبر واتساب إلى إدارة الموارد البشرية لاعتماد حسابك فوراً:</p>
       <textarea id="exportedReqCode" rows="4" readonly dir="ltr"></textarea>
       <div style="display:flex; gap:8px; margin-top:10px;">
         <button class="btn btn-success" onclick="sendReqWhatsapp()">إرسال عبر واتساب 📲</button>
@@ -573,16 +553,12 @@
     </div>
   </div>
 
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-
   <script>
     const HR_ADMIN_EMAIL = "glad@almathaq.com";
     const HR_ADMIN_PASS  = "Hani@2026";
+    // اتصال سحابي مباشر عبر Firebase Realtime REST API (فائق السرعة داخل Web 2 App)
+    const CLOUD_DB_URL   = "https://qwer-39c74-default-rtdb.firebaseio.com/almathaq_hr";
 
-    // الهيكلة الشجرية المعتمدة للأقسام الرئيسية والفرعية وألوانها
     const DEPT_STRUCTURE = {
       "الإنتاج": {
         label: "قسم الإنتاج",
@@ -644,25 +620,20 @@
       }
     };
 
-    // محرك التصنيف الذكي التلقائي حسب المسمى الوظيفي عند الاستيراد من Excel
     function classifyJobTitle(jobTitle) {
       const t = (jobTitle || "").trim();
-      // 1. الكواشير
       if (/كاشير|كواشير|محاسب صندوق|أمين صندوق/.test(t)) {
         if (/سفري|توصيل/.test(t)) return { mainDept: "الكواشير", subDept: "كواشير السفري والتوصيل" };
         if (/عوائل|في اي بي|vip/i.test(t)) return { mainDept: "الكواشير", subDept: "كواشير العوائل والفي اي بي" };
         return { mainDept: "الكواشير", subDept: "كواشير الصالة والمحلي" };
       }
-      // 2. النظافة والمغاسل
       if (/نظاف|نضاف|مغاسل|غسيل|عامل نظافة|عامل مغاسل/.test(t)) {
         if (/مغاسل|غسيل/.test(t)) return { mainDept: "النظافة", subDept: "المغاسل الكامل" };
         return { mainDept: "النظافة", subDept: "النظافة العامة" };
       }
-      // 3. المعمل
       if (/معمل|تحضير مركزي|مخبز/.test(t)) {
         return { mainDept: "المعمل", subDept: "المعمل المركزي" };
       }
-      // 4. المبيعات
       if (/مبيعات|سفري|توصيل|دليفري|سائق|محلي|صالة|مباشر|عوائل|في اي بي|vip|ويتر|مقدم طعام/i.test(t)) {
         if (/توصيل|دليفري|سائق/.test(t)) return { mainDept: "المبيعات", subDept: "قسم التوصيل" };
         if (/سفري/.test(t)) return { mainDept: "المبيعات", subDept: "قسم السفري" };
@@ -670,7 +641,6 @@
         if (/في اي بي|vip/i.test(t)) return { mainDept: "المبيعات", subDept: "قسم الفي اي بي (VIP)" };
         return { mainDept: "المبيعات", subDept: "قسم المحلي" };
       }
-      // 5. الإنتاج وفروعه
       if (/ممداد|رز مع الممداد/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم الرز مع الممداد" };
       if (/تجهيز الرز|رز/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم تجهيز الرز" };
       if (/عصير|عصائر/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم العصائر" };
@@ -683,27 +653,15 @@
       if (/تجميع|حار|بارد/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم التجميعات (الحار والبارد / السفري / المحلي / العوائل)" };
       if (/حلو|حلويات|كنافة|بسبوسة/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم الحلويات" };
       if (/مطبخ العمال|عمال/.test(t)) return { mainDept: "الإنتاج", subDept: "قسم مطبخ العمال" };
-
       return { mainDept: "الإنتاج", subDept: "قسم الرز مع الممداد" };
     }
 
-    // تنسيق الوقت والتاريخ بالعربية بدقة
     function getFormattedDateTime() {
       const now = new Date();
       const dateStr = now.toLocaleDateString('ar-YE', { year: 'numeric', month: '2-digit', day: '2-digit' });
       const timeStr = now.toLocaleTimeString('ar-YE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       return `${dateStr} - ${timeStr}`;
     }
-
-    const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyAacCUVgpo7hlIS7OsgMxucAfaQ4yHhLfI",
-      authDomain: "qwer-39c74.firebaseapp.com",
-      databaseURL: "https://qwer-39c74-default-rtdb.firebaseio.com",
-      projectId: "qwer-39c74",
-      storageBucket: "qwer-39c74.firebasestorage.app",
-      messagingSenderId: "294835678439",
-      appId: "1:294835678439:web:57354b7e40f04ae3be8642"
-    };
 
     let state = {
       employees: JSON.parse(localStorage.getItem('am_emps_v2')) || [
@@ -721,20 +679,63 @@
       activeSubDept: null
     };
 
-    let db = null;
     let isCloudConnected = false;
 
-    function initCloud() {
+    async function syncFromCloud(showAlert = false) {
       try {
-        if (!firebase.apps.length) firebase.initializeApp(DEFAULT_FIREBASE_CONFIG);
-        db = firebase.firestore();
+        const res = await fetch(`${CLOUD_DB_URL}.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
         isCloudConnected = true;
         document.getElementById('cloudDot').classList.add('online');
         document.getElementById('cloudStatusText').innerText = 'متصل بالسحابة الحية (Firebase Online)';
-        startRealtimeSync();
+
+        if (data) {
+          if (data.employees) state.employees = Array.isArray(data.employees) ? data.employees.filter(Boolean) : Object.values(data.employees);
+          if (data.managers)  state.managers  = Array.isArray(data.managers)  ? data.managers.filter(Boolean)  : Object.values(data.managers);
+          if (data.records)   state.records   = Array.isArray(data.records)   ? data.records.filter(Boolean)   : Object.values(data.records);
+          saveLocal();
+          if (state.currentUser && state.currentUser.role === 'hr') {
+            renderDeptHub(); renderEmployees(); renderManagers(); renderRecords();
+          }
+          updateStats();
+        } else {
+          await pushToCloud();
+        }
+        if (showAlert) alert('✅ تم تحديث ومزامنة البيانات من السحابة بنجاح!');
       } catch (err) {
-        document.getElementById('cloudStatusText').innerText = 'وضع العمل المحلي (Offline)';
+        isCloudConnected = false;
+        document.getElementById('cloudDot').classList.remove('online');
+        document.getElementById('cloudStatusText').innerText = 'وضع العمل المحلي (تأكد من الإنترنت)';
+        if (showAlert) alert('تعذر الاتصال بالسحابة حالياً، النظام يعمل على الذاكرة المحلية وسيتم الرفع فور عودة الشبكة.');
       }
+    }
+
+    async function pushToCloud() {
+      saveLocal();
+      try {
+        const res = await fetch(`${CLOUD_DB_URL}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            employees: state.employees,
+            managers: state.managers,
+            records: state.records
+          })
+        });
+        if (res.ok) {
+          isCloudConnected = true;
+          document.getElementById('cloudDot').classList.add('online');
+          document.getElementById('cloudStatusText').innerText = 'متصل بالسحابة الحية (Firebase Online)';
+          return true;
+        }
+      } catch (e) { console.error(e); }
+      return false;
+    }
+
+    function initCloud() {
+      syncFromCloud(false);
+      setInterval(() => syncFromCloud(false), 12000);
 
       const urlParams = new URLSearchParams(window.location.search);
       const cloneDept = urlParams.get('dept');
@@ -745,28 +746,6 @@
       }
       populateSubDeptSelect();
       updateStats();
-    }
-
-    function startRealtimeSync() {
-      if (!db) return;
-      db.collection('employees').onSnapshot(snap => {
-        if (!snap.empty) {
-          state.employees = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          saveLocal(); renderDeptHub(); renderEmployees(); updateStats();
-        }
-      });
-      db.collection('managers').onSnapshot(snap => {
-        if (!snap.empty) {
-          state.managers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          saveLocal(); renderManagers(); updateStats();
-        }
-      });
-      db.collection('records').onSnapshot(snap => {
-        if (!snap.empty) {
-          state.records = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          saveLocal(); renderRecords(); updateStats();
-        }
-      });
     }
 
     function saveLocal() {
@@ -781,7 +760,6 @@
       document.getElementById('pendingRecBadge').innerText = state.records.filter(r => r.status === 'pending').length;
     }
 
-    /* رسم مربعات الأقسام الخمسة بألوانها (فحمي، أحمر، أصفر، أبيض، معمل) */
     function renderDeptHub() {
       const grid = document.getElementById('mainDeptsGrid');
       grid.innerHTML = Object.keys(DEPT_STRUCTURE).map(key => {
@@ -800,7 +778,6 @@
       }).join('');
     }
 
-    /* فتح القوس الخاص بالأقسام الفرعية عند الضغط على مربع القسم */
     function selectMainDept(key) {
       if (state.activeMainDept === key && !state.activeSubDept) {
         resetDeptFilter();
@@ -870,21 +847,18 @@
       };
 
       state.managers.push(newMgr);
-      saveLocal(); updateStats();
+      updateStats();
+      const synced = await pushToCloud();
 
-      if (isCloudConnected && db) {
-        try {
-          await db.collection('managers').doc(newMgr.id).set(newMgr);
-          alert('تم إرسال طلبك عبر السحابة إلى إدارة الموارد البشرية بنجاح! بانتظار الاعتماد.');
-          switchAuthTab('login');
-          return;
-        } catch (e) { console.error(e); }
+      if (synced) {
+        alert('✅ تم إرسال طلبك عبر السحابة إلى إدارة الموارد البشرية بنجاح! بانتظار الاعتماد.');
+        switchAuthTab('login');
+      } else {
+        const code = btoa(unescape(encodeURIComponent(JSON.stringify(newMgr))));
+        document.getElementById('exportedReqCode').value = code;
+        openModal('exportReqModal');
+        switchAuthTab('login');
       }
-
-      const code = btoa(unescape(encodeURIComponent(JSON.stringify(newMgr))));
-      document.getElementById('exportedReqCode').value = code;
-      openModal('exportReqModal');
-      switchAuthTab('login');
     }
 
     function sendReqWhatsapp() {
@@ -892,7 +866,7 @@
       window.open(`https://wa.me/?text=${encodeURIComponent('طلب اعتماد مسؤول قسم:\n' + code)}`, '_blank');
     }
 
-    function importManagerCode() {
+    async function importManagerCode() {
       const raw = document.getElementById('importReqInput').value.trim();
       try {
         const obj = JSON.parse(decodeURIComponent(escape(atob(raw))));
@@ -900,8 +874,8 @@
         const exists = state.managers.findIndex(m => m.email === obj.email);
         if (exists >= 0) state.managers[exists] = obj;
         else state.managers.push(obj);
-        if (isCloudConnected && db) db.collection('managers').doc(obj.id).set(obj);
-        saveLocal(); renderManagers(); updateStats();
+        await pushToCloud();
+        renderManagers(); updateStats();
         closeModal('importReqModal');
         alert(`تم استيراد طلب (${obj.name}) بنجاح!`);
       } catch (e) {
@@ -1020,7 +994,7 @@
       document.getElementById('autoDeptPreview').innerText = `✨ التوجيه التلقائي: قسم ${res.mainDept} ← ${res.subDept}`;
     }
 
-    function addEmployee() {
+    async function addEmployee() {
       const id = document.getElementById('newEmpId').value.trim();
       const name = document.getElementById('newEmpName').value.trim();
       const title = document.getElementById('newEmpTitle').value.trim();
@@ -1031,19 +1005,18 @@
 
       const emp = { id, name, title, mainDept, subDept, branch };
       state.employees.push(emp);
-      if (isCloudConnected && db) db.collection('employees').doc(id).set(emp);
-      saveLocal(); renderDeptHub(); renderEmployees(); updateStats();
+      await pushToCloud();
+      renderDeptHub(); renderEmployees(); updateStats();
       closeModal('addEmpModal');
     }
 
-    function deleteEmployee(id) {
+    async function deleteEmployee(id) {
       state.employees = state.employees.filter(e => e.id !== id);
-      if (isCloudConnected && db) db.collection('employees').doc(id).delete();
-      saveLocal(); renderDeptHub(); renderEmployees(); updateStats();
+      await pushToCloud();
+      renderDeptHub(); renderEmployees(); updateStats();
     }
 
-    /* استيراد Excel وتوزيع الموظفين تلقائياً حسب المسمى الوظيفي */
-    function processBulkImport() {
+    async function processBulkImport() {
       const lines = document.getElementById('bulkText').value.trim().split('\n');
       let importedCount = 0;
       lines.forEach(line => {
@@ -1055,18 +1028,17 @@
           const branch = parts[3] || 'فرع مأرب الرئيسي';
           const classified = classifyJobTitle(title);
 
-          const emp = {
+          state.employees.push({
             id, name, title,
             mainDept: classified.mainDept,
             subDept: classified.subDept,
             branch
-          };
-          state.employees.push(emp);
-          if (isCloudConnected && db) db.collection('employees').doc(emp.id).set(emp);
+          });
           importedCount++;
         }
       });
-      saveLocal(); renderDeptHub(); renderEmployees(); updateStats();
+      await pushToCloud();
+      renderDeptHub(); renderEmployees(); updateStats();
       closeModal('bulkImportModal');
       alert(`تم استيراد وتوزيع (${importedCount}) موظف تلقائياً على أقسامهم حسب المسمى الوظيفي!`);
     }
@@ -1082,4 +1054,126 @@
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
             <div>
               <b>${m.name}</b> <span style="font-size:12px; color:#666;">(${m.email})</span>
-              <div style="font-size:1
+              <div style="font-size:12px; color:#b45309; font-weight:700;">قسم ${m.dept} - ${m.branch}</div>
+            </div>
+            <span class="tag ${m.status === 'approved' ? 'tag-approved' : m.status === 'rejected' ? 'tag-rejected' : 'tag-pending'}">
+              ${m.status === 'approved' ? 'معتمد' : m.status === 'rejected' ? 'موقوف' : 'بانتظار الموافقة'}
+            </span>
+          </div>
+          <div class="perm-grid">
+            <label class="perm-item"><input type="checkbox" ${m.perms.violations?'checked':''} onchange="togglePerm(${idx},'violations',this.checked)"> رفع المخالفات</label>
+            <label class="perm-item"><input type="checkbox" ${m.perms.absence?'checked':''} onchange="togglePerm(${idx},'absence',this.checked)"> تسجيل الغياب</label>
+            <label class="perm-item"><input type="checkbox" ${m.perms.late?'checked':''} onchange="togglePerm(${idx},'late',this.checked)"> تسجيل التأخير</label>
+            <label class="perm-item"><input type="checkbox" ${m.perms.eval?'checked':''} onchange="togglePerm(${idx},'eval',this.checked)"> رفع التقييمات</label>
+          </div>
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <button class="btn btn-sm btn-success" onclick="setManagerStatus(${idx}, 'approved')">✅ قبول واعتماد الحساب</button>
+            <button class="btn btn-sm btn-danger" onclick="setManagerStatus(${idx}, 'rejected')">❌ رفض / إيقاف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function togglePerm(idx, key, val) {
+      state.managers[idx].perms[key] = val;
+      await pushToCloud();
+    }
+
+    async function setManagerStatus(idx, status) {
+      state.managers[idx].status = status;
+      await pushToCloud();
+      renderManagers(); updateStats();
+    }
+
+    async function submitManagerReport() {
+      const empId = document.getElementById('mgrEmpSelect').value;
+      const type = document.getElementById('mgrActionType').value;
+      const note = document.getElementById('mgrActionNote').value.trim();
+      if (!empId || !note) return alert('اختر الموظف واكتب التفاصيل أولاً');
+
+      const emp = state.employees.find(e => e.id === empId);
+      const timestamp = getFormattedDateTime();
+      state.records.unshift({
+        id: 'rec_' + Date.now(),
+        empId,
+        empName: emp ? emp.name : empId,
+        type,
+        note,
+        timestamp,
+        by: state.currentUser.data.name,
+        status: 'pending'
+      });
+      await pushToCloud();
+      updateStats();
+      document.getElementById('mgrActionNote').value = '';
+      alert(`تم رفع التقرير بنجاح إلى إدارة الموارد البشرية!\nالوقت والتاريخ المسجل: ${timestamp}`);
+    }
+
+    function renderRecords() {
+      document.getElementById('recordsTableBody').innerHTML = state.records.map((r, idx) => `
+        <tr>
+          <td><b>${r.empName}</b> (${r.empId})</td>
+          <td>${r.type}</td>
+          <td>${r.note}</td>
+          <td style="font-size:12px; color:#57534e; white-space:nowrap;">🕒 ${r.timestamp || 'غير محدد'}</td>
+          <td>${r.by}</td>
+          <td><span class="tag ${r.status === 'approved' ? 'tag-approved' : r.status === 'rejected' ? 'tag-rejected' : 'tag-pending'}">
+            ${r.status === 'approved' ? 'معتمد' : r.status === 'rejected' ? 'مرفوض' : 'معلق'}
+          </span></td>
+          <td>
+            <button class="btn btn-sm btn-success" onclick="setRecordStatus(${idx}, 'approved')">اعتماد</button>
+            <button class="btn btn-sm btn-danger" onclick="setRecordStatus(${idx}, 'rejected')">رفض</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function setRecordStatus(idx, status) {
+      state.records[idx].status = status;
+      await pushToCloud();
+      renderRecords(); updateStats();
+    }
+
+    function generateClonedLink() {
+      const dept = encodeURIComponent(document.getElementById('cloneDept').value);
+      const branch = encodeURIComponent(document.getElementById('cloneBranch').value);
+      document.getElementById('clonedUrlInput').value = `${location.origin}${location.pathname}?dept=${dept}&branch=${branch}`;
+      document.getElementById('clonedResult').classList.remove('hidden');
+    }
+
+    function copyClonedUrl() {
+      const inp = document.getElementById('clonedUrlInput');
+      inp.select(); document.execCommand('copy');
+      alert('تم نسخ رابط القسم بنجاح!');
+    }
+
+    function toggleVoiceAI() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return alert('المتصفح لا يدعم التعرف الصوتي المباشر.');
+      const rec = new SpeechRec();
+      rec.lang = 'ar-SA';
+      const btn = document.getElementById('voiceAiBtn');
+      btn.classList.add('listening'); btn.innerText = '🎧 جاري الاستماع...';
+      rec.onresult = (e) => processVoiceCommand(e.results[0][0].transcript);
+      rec.onend = () => { btn.classList.remove('listening'); btn.innerText = '🎙️ أمر صوتي AI'; };
+      rec.start();
+    }
+
+    function processVoiceCommand(cmd) {
+      if (cmd.includes('اقبل') || cmd.includes('اعتمد')) {
+        const idx = state.managers.findIndex(m => cmd.includes(m.name.split(' ')[1] || m.name) || m.status === 'pending');
+        if (idx >= 0) { setManagerStatus(idx, 'approved'); return alert(`تم اعتماد حساب ${state.managers[idx].name}`); }
+      }
+      if (cmd.includes('ارفض') || cmd.includes('اوقف')) {
+        const idx = state.managers.findIndex(m => cmd.includes(m.name.split(' ')[1] || m.name) || m.status === 'pending');
+        if (idx >= 0) { setManagerStatus(idx, 'rejected'); return alert(`تم إيقاف حساب ${state.managers[idx].name}`); }
+      }
+      alert('سمعت أمرك: "' + cmd + '"');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    initCloud();
+  </script>
+</body>
+</html>
